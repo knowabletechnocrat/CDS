@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sold Coupons</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='sold_coupons.css') }}">
+</head>
+<body>
+    <h1>Vendor - Sold Coupon Details</h1>
+    <table>
+        <tr>
+            <th>CEN</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Branch</th>
+            <th>Amount Deducted</th>
+        </tr>
+        {% for student in sold_students %}
+        <tr>
+            <td>{{ student.cen }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.course }}</td>
+            <td>{{ student.branch }}</td>
+            <td>{{ student.amount_deducted }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student_dashboard_style.css') }}">
+</head>
+<body>
+    <header>
+        <a href="/" class="home-button">Home</a>
+        <h1>R.V. Institute of Technology Bijnor</h1>
+        <p class="tagline">Coupon Distribution System for Manthan 2025</p>
+        <h2>Student Login</h2>
+    </header>
+    <main>
+        <div class="circle-links">
+            <a href="{{ url_for('student_coupon') }}" class="circle">Click here to view/print coupon details</a>
+        </div>
+        <button class="logout-button" onclick="logout()">Logout</button>
+    </main>
+    <footer>
+        <p>A digital initiative by Harshit Rajput CSE 2nd year</p>
+    </footer>
+    <script>
+        function logout() {
+            window.location.href = "{{ url_for('student_logout') }}";
+        }
+    </script>
+</body>
+</html>

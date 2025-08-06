@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vendor_dashboard_style.css') }}">
+</head>
+<body>
+    <header>
+        <a href="/" class="home-button">Home</a>
+        <h1>R.V. Institute of Technology Bijnor</h1>
+        <p class="tagline">Coupon Distribution System for Manthan 2025</p>
+        <h2>Vendor Login</h2>
+    </header>
+    <main>
+        <div class="circle-links">
+            <a href="/vendor-coupons" class="circle">Click here to see new coupon details</a>
+            <a href="sold-coupons" class="circle">Click here to view sold coupon details</a>
+        </div>
+        <button class="logout-button" onclick="logout()">Logout</button>
+    </main>
+    <footer>
+        <p>A digital initiative by Harshit Rajput CSE 2nd year</p>
+    </footer>
+    <script>
+        function logout() {
+            window.location.href = "{{ url_for('vendor_logout') }}";
+        }
+    </script>
+</body>
+</html>

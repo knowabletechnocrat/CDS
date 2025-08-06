@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Coupons</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor_coupons.css') }}">
+</head>
+<body>
+    <h1>Vendor - New Coupon Details</h1>
+    <table>
+        <tr>
+            <th>CEN</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Branch</th>
+            <th>Balance</th>
+            <th>Deduct Amount</th>
+            <th>Action</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.cen }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.course }}</td>
+            <td>{{ student.branch }}</td>
+            <td>{{ student.balance }}</td>
+            <td>
+                <form action="{{ url_for('deduct_balance') }}" method="POST">
+                    <input type="hidden" name="cen" value="{{ student.cen }}">
+                    <input type="number" name="amount" min="1" max="{{ student.balance }}" required>
+                    <button type="submit">Deduct</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

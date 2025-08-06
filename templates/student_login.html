@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="/static/css/student_login_style.css">
+</head>
+<body>
+    <header>
+        <a href="/" class="home-button">Home</a>
+        <h1>R.V. Institute of Technology Bijnor</h1>
+    </header>
+
+    <main>
+        <h2 class="word-art">Student Login</h2>
+        <form action="/student-login" method="post">
+            <div class="input-container">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="input-container">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="login-button">Login</button>
+        </form>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul>
+                {% for category, message in messages %}
+                    <li class="flash {{ category }}">{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        <p class="tagline">Coupon Distribution System for Manthan 2025</p>
+    </main>
+
+    <footer>
+        <p>A digital initiative by Harshit Rajput CSE 2nd year</p>
+    </footer>
+</body>
+</html>

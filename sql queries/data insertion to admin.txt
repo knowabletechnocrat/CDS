@@ -1,0 +1,14 @@
+CREATE DATABASE manthan;
+
+USE manthan;
+
+CREATE TABLE admin (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+-- Insert sample admin credentials
+INSERT INTO admin (username, password) VALUES ('harshit24', 'Harshit@admin123');
+INSERT INTO vendors (username, password) VALUES ('tea_vendor', 'fresh_tea');
+INSERT INTO students (username, password) VALUES ('BCS23076', '03112004');

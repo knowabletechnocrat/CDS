@@ -1,0 +1,4 @@
+venv\Scripts\activate
+pip install mysql-connector-python
+python app.py
+url = ipconfig/ip:5000

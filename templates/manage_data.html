@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Student Data</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/manage_data.css') }}">
+</head>
+<body>
+
+    <!-- Home Button (Top Left) -->
+    <a href="/" class="home-button">🏠 Home</a>
+
+    <!-- Logout Button (Top Right) -->
+    <a href="/admin-login" class="logout-button">🚪 Logout</a>
+
+    <h1>R. V. Institute of Technology Bijnor</h1>
+    <h3>Coupon Distribution System for Manthan 2025</h3>
+    <h2>Manage Existing Student Data</h2>
+
+    <table>
+        <tr>
+            <th>Course</th>
+            <th>Branch</th>
+            <th>CEN</th>
+            <th>Name</th>
+            <th>Date of Birth</th>
+            <th>Action</th>
+        </tr>
+
+        {% if students %}
+            {% for student in students %}
+            <tr>
+                <td>{{ student.Course }}</td>
+                <td>{{ student.Branch }}</td>
+                <td>{{ student.CEN }}</td>
+                <td>{{ student.Name }}</td>
+                <td>{{ student.DOB }}</td>
+                <td>
+                    <form action="/delete-student" method="POST">
+                        <input type="hidden" name="CEN" value="{{ student.CEN }}">
+                        <button type="submit" class="delete-button">❌</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="6">No data available.</td>
+            </tr>
+        {% endif %}
+    </table>
+
+    <footer>
+        <p>A digital initiative by Harshit Rajput CSE 2nd year</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/css/admin_dashboard_style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <a href="/" class="home-button">Home</a> <!-- Logout from Admin Dashboard -->
+        <h1>R.V. Institute of Technology Bijnor</h1>
+        <p class="tagline">Coupon Distribution System for Manthan 2025</p>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main>
+        <h2 class="word-art">Admin Dashboard</h2>
+        <div class="circle-links">
+            <a href="/add-coupon" class="circle">Click here to add new coupon details</a>
+            <a href="/manage-data" class="circle">Click here to manage existing data</a>
+            <a href="/print-coupons" class="circle">Click here to print coupon details</a>
+        </div>
+        <form action="/admin-logout" method="POST">
+            <button type="submit" class="logout-button">Logout</button>
+        </form>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>A digital initiative by Harshit Rajput CSE 2nd year</p>
+    </footer>
+</body>
+</html>

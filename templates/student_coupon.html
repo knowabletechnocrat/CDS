@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Coupon Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='student_coupon.css') }}">
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('home') }}" class="btn home-btn">🏠 Home</a>
+        <a href="{{ url_for('student_logout') }}" class="btn logout-btn">🚪 Logout</a>
+        <h1>Institute of Technology - Student Coupon</h1>
+    </header>
+
+    <div class="container">
+        <h2>Coupon Details</h2>
+        <table>
+            <tr>
+                <th>Name</th>
+                <td>{{ student.name }}</td>
+            </tr>
+            <tr>
+                <th>Course</th>
+                <td>{{ student.course }}</td>
+            </tr>
+            <tr>
+                <th>CEN</th>
+                <td>{{ student.cen }}</td>
+            </tr>
+            <tr>
+                <th>Branch</th>
+                <td>{{ student.branch }}</td>
+            </tr>
+            <tr>
+                <th>Date of Birth</th>
+                <td>{{ student.dob }}</td>
+            </tr>
+            <tr>
+                <th>Current Balance</th>
+                <td>₹{{ student.balance }}</td>
+            </tr>
+        </table>
+
+        <button onclick="printCoupon()" class="btn print-btn">🖨️ Print Coupon</button>
+    </div>
+
+    <script>
+        function printCoupon() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

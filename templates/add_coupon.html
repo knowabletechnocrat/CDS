@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Coupon Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/add_coupon.css') }}">
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('admin_dashboard') }}" class="home-button">Home</a>
+        <a href="{{ url_for('admin_logout') }}" class="logout-button">Logout</a>
+    </header>
+    <div class="container">
+        <h1>R.V. Institute of Technology Bijnor</h1>
+        <p class="tagline">Coupon Distribution System for Manthan 2025</p>
+        <h2>Add New Coupon Details</h2>
+        <form method="POST" action="{{ url_for('add_coupon') }}">
+            <label for="course">Course:</label>
+            <input type="text" id="course" name="course" required>
+            <label for="branch">Branch:</label>
+            <input type="text" id="branch" name="branch" required>
+            <label for="cen">CEN:</label>
+            <input type="text" id="cen" name="cen" required>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="dob">Date of Birth (YYYYMMDD):</label>
+            <input type="text" id="dob" name="dob" pattern="\d{8}" title="Enter in YYYYMMDD format" required>
+            <button type="submit" class="submit-button">Submit</button>
+        </form>
+    </div>
+    <footer>
+        A digital initiative by Harshit Rajput CSE 2nd year
+    </footer>
+</body>
+</html>
